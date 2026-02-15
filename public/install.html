@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalar Antorcha Pro</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #0B0E11;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #151A21;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #F27F0D;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #F27F0D;
+        }
+
+        .btn {
+            background: #F27F0D;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .step {
+            text-align: left;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #A0A0A0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Descargar Antorcha para Android</h1>
+        <p style="color: #A0A0A0; margin-bottom: 30px;">Tu APK está listo para descargar desde el panel de Expo.</p>
+
+        <div class="card">
+            <p style="color: #F27F0D; font-weight: bold; margin-bottom: 15px;">📱 Opción 1: Usar el Panel de Expo</p>
+            <p>La forma más fácil es acceder directamente al panel donde se almacenan tus builds:</p>
+            <a href="https://expo.dev/accounts/[tu-usuario]/projects/antorcha/builds" target="_blank" class="btn">ABRIR
+                PANEL DE EXPO</a>
+            <p style="margin-top: 15px; font-size: 13px; opacity: 0.7;">Si aún no has generado un build, sigue la Opción
+                2.</p>
+        </div>
+
+        <div class="card">
+            <p style="margin-bottom: 10px;">Si es tu primera vez, ejecuta estos comandos en tu terminal:</p>
+            <div
+                style="background: rgba(242, 127, 13, 0.1); border-left: 4px solid #F27F0D; padding: 10px; margin-bottom: 15px; font-size: 13px;">
+                <strong>Nota para Google/Gmail:</strong> Si usas Gmail para entrar a Expo, primero ve a <a
+                    href="https://expo.dev/settings/password" target="_blank" style="color: #F27F0D;">Expo Settings</a>
+                y crea una contraseña. Luego usa esa contraseña aquí.
+            </div>
+            <pre id="loginCmd"
+                style="background: #000; padding: 8px; border-radius: 5px; color: #00E676; font-family: monospace; font-size: 12px; margin-bottom: 8px;">npx eas-cli login</pre>
+            <button class="btn" onclick="copyText('loginCmd')" style="margin-bottom: 15px;">COPIAR LOGIN</button>
+
+            <p style="margin-top: 15px; margin-bottom: 10px;">Luego, genera tu APK (Copia el comando completo):</p>
+            <div
+                style="background: rgba(0, 230, 118, 0.1); border-left: 4px solid #00E676; padding: 10px; margin-bottom: 15px; font-size: 13px;">
+                <strong>Nota Git:</strong> Como no tienes Git instalado, usaremos el modo "Sin Git" para que el build
+                funcione.
+            </div>
+            <pre id="buildCmd"
+                style="background: #000; padding: 8px; border-radius: 5px; color: #00E676; font-family: monospace; font-size: 12px;">$env:EAS_NO_VCS=1; npx eas-cli build -p android --profile preview</pre>
+            <button class="btn" onclick="copyText('buildCmd')">COPIAR BUILD</button>
+        </div>
+
+        <p style="font-size: 13px; opacity: 0.7; margin-top: 25px; text-align: center;">
+            El proceso de build puede tardar 10-15 minutos. Recibirás un link de descarga al terminar.
+        </p>
+    </div>
+
+    <script>
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text);
+            alert('✓ Comando copiado al portapapeles');
+        }
+    </script>
+</body>
+
+</html>
